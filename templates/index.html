@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRIBOT | Smart Farming Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f2f7f4] text-gray-800 flex flex-col min-h-screen">
+
+
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-10 py-5 bg-white shadow-md">
+    <div class="text-7xl font-extrabold text-green-700 tracking-tight">AGRIBOT</div>
+    <ul class="flex space-x-10 font-semibold text-2xl md:text-3xl">
+      <li><a href="#" class="hover:text-green-700">Home</a></li>
+      <li><a class="hover:text-brand" href="{{ url_for('user_login') }}">User Login</a></li>
+      <li><a href="{{ url_for('admin_login') }}" class="hover:text-green-700">Admin Login</a></li>
+     <li><a href="{{ url_for('contact') }}" class="hover:text-green-700">Contact Us</a></li>
+
+    </ul>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <!--section class="flex flex-col md:flex-row items-center justify-between px-10 py-16 max-w-7xl mx-auto min-h-screen">-->
+    <section class="flex flex-col md:flex-row items-center justify-center px-16 py-20 max-h-screen space-x-10">
+      <!-- Left Content -->
+      <div class="md:w-1/2 space-y-6">
+        <h3 class="text-gray-600 text-7xl">Hello & Welcome</h3>
+        <h1 class="text-6xl md:text-8xl font-extrabold text-green-700">AGRIBOT</h1>
+        <p class="text-gray-700 text-4xl max-w-4xl leading-relaxed">
+          Empowering farmers with AI-driven insights to forecast crop prices and make smarter agricultural decisions.
+        </p>
+        <a href="#learn" 
+   class="inline-block bg-green-700 text-white font-bold text-3xl px-8 py-4 rounded-xl shadow-md hover:bg-green-800 hover:shadow-lg transition duration-300">
+  Learn More
+        </a>
+      </div>
+
+      <!-- Right Image -->
+      <div class="md:w-1/2 flex justify-center mt-10 md:mt-0">
+        <!--img src="{{ url_for('static', filename='farmer.png') }}" alt="Farmer" class="w-[420px] rounded-lg shadow-lg">-->
+      <img src="{{ url_for('static', filename='farmer.png') }}" alt="Farmer" class="w-[850px] md:w-[1000px] rounded-2xl shadow-2xl transition-transform duration-500 hover:scale-105">
+
+      </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section id="learn" class="grid md:grid-cols-3 gap-20 max-w-8xl mx-auto px-24 py-16">
+  <div class="bg-white p-12 rounded-3xl shadow-xl hover:shadow-2xl transition duration-700 w-[680px]">
+    <h3 class="text-6xl font-bold text-green-700 mb-4">Smart Assistance</h3>
+    <p class="text-gray-600 text-4xl leading-relaxed">
+      Answers for basic crop price hints, and guidance.
+    </p>
+  </div>
+
+  <div class="bg-white p-12 rounded-3xl shadow-xl hover:shadow-2xl transition duration-700 w-[680px]">
+    <h3 class="text-6xl font-bold text-green-700 mb-4">ML-Powered</h3>
+    <p class="text-gray-600 text-4xl leading-relaxed">
+      Backed by machine learning models for better decisions.
+    </p>
+  </div>
+
+  <div class="bg-white p-12 rounded-3xl shadow-xl hover:shadow-2xl transition duration-700 w-[680px]">
+    <h3 class="text-6xl font-bold text-green-700 mb-4">Farmer-Friendly</h3>
+    <p class="text-gray-600 text-4xl leading-relaxed">
+      Clean UI that focuses on clarity, usability, and performance.
+    </p>
+  </div>
+</section>
+
+
+  </main>
+  <!-- Footer -->
+  <footer class="bg-green-700 text-center py-4 border-t mt-1">
+  <p class="text-black-800 text-4xl">
+    © 2025 AGRIBOT • Designed for AI Price Prediction Project
+  </p>
+</footer>
+
+</body>
+</html>

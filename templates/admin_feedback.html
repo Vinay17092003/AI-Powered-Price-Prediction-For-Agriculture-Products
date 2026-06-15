@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Messages</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="p-10 bg-gray-50">
+
+<h1 class="text-4xl font-bold text-green-700 mb-10">User Feedback</h1>
+
+<table class="w-full bg-white shadow-xl rounded-xl overflow-hidden">
+    <thead class="bg-green-700 text-white">
+        <tr>
+            <th class="p-4">Name</th>
+            <th class="p-4">Email</th>
+            <th class="p-4">Message</th>
+            <th class="p-4">Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for fb in feedback %}
+        <tr class="border">
+            <td class="p-4">{{ fb.name }}</td>
+            <td class="p-4">{{ fb.email }}</td>
+            <td class="p-4">{{ fb.message }}</td>
+            <td class="p-4">{{ fb.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+</body>
+</html>

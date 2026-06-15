@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Agriculture Price Predictor</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- JS -->
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/weather.js') }}"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left"><h1>Agri Price Predictor</h1></div>
+    <div class="nav-right"><span class="tagline">AI-Powered Insights</span></div>
+  </nav>
+
+  <!-- Top-right badge -->
+  <div id="weather-badge">
+    <span id="weatherEmoji">🌤️</span>
+    <span id="weatherShort">Loading...</span>
+  </div>
+
+  <!-- Page Header -->
+  <h2>🌾 AI-Powered Agriculture Price Predictor</h2>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Prediction Form -->
+    <div class="form-card">
+      <form id="predictForm">
+        <label for="commodity">Select Commodity</label>
+        <select id="commodity" name="commodity" required>
+          {% for crop in crops %}
+          <option value="{{ crop }}">{{ crop }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="months">Months Ahead</label>
+        <input type="number" id="months" name="months" min="1" required>
+
+        <button type="submit">Predict Price</button>
+      </form>
+      <div id="loadingMsg" class="spinner" style="display:none;"></div>
+    </div>
+
+    <!-- Prediction Results -->
+    <div class="result-card">
+      <h3>Prediction Results</h3>
+      <table>
+        <thead>
+          <tr><th>Month</th><th>Predicted Price (WPI)</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div id="charts-container">
+    <div class="chart-card">
+      <h3>📈 Price Trend</h3>
+      <canvas id="priceChart"></canvas>
+    </div>
+
+    <!-- Weather Section -->
+    <div class="chart-card">
+      <h3>🌦️ 5-Day Weather Forecast</h3>
+      <div id="weather-forecast" class="weather-grid"></div>
+    </div>
+  </div>
+
+  <footer>© 2025 AgriAI • Powered by Machine Learning</footer>
+</body>
+</html>
